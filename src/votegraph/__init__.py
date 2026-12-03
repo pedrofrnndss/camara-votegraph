@@ -18,4 +18,7 @@ the same way often enough. The package is organised as a small pipeline:
 | Date: 2026 December 03
 """
 
+from votegraph.graph import Graph, build_threshold_graph
+
+__all__ = ["Graph", "build_threshold_graph"]
 __version__ = "0.1.0"
