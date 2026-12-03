@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "votegraph"
+version = "0.1.0"
+description = "Who really votes together in Congress? A graph analysis of the Brazilian Chamber of Deputies."
+readme = "README.md"
+authors = [{ name = "Pedro Fernandes" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "requests>=2.31",
+    "numpy>=1.26",
+    "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+# NetworkX is used ONLY as a reference implementation in the test suite.
+test = ["pytest>=8", "networkx>=3.2"]
+docs = ["sphinx>=7", "furo>=2024.1.29"]
+# Added in later milestones (dashboard / visualization).
+viz = ["plotly>=5.18", "dash>=2.15", "pyvis>=0.3", "matplotlib>=3.8", "scikit-learn>=1.4"]
+dev = ["votegraph[test,docs]"]
+
+[project.scripts]
+votegraph = "votegraph.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

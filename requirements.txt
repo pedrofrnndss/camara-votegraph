@@ -1,0 +1,9 @@
+# Convenience mirror of pyproject.toml; prefer `pip install -e ".[dev]"`.
+requests>=2.31
+numpy>=1.26
+pandas>=2.1
+networkx>=3.2
+pytest>=8
+sphinx>=7
+furo>=2024.1.29
+matplotlib>=3.8   # report figures

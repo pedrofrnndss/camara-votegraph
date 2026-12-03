@@ -209,3 +209,72 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# =================================================================
+# camara-votegraph additions
+# =================================================================
+# ---------------------------------------------------------------- secrets
+# Nothing in this project needs credentials (the Câmara API is public), but
+# block the usual suspects so one can never be committed by accident.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.json
+*.secret
+.netrc
+.pypirc
+
+# Local Claude Code / editor settings (may hold personal paths or tokens)
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# ---------------------------------------------------------------- data
+# Downloaded data and caches: large, reproducible with `votegraph fetch`,
+# and they include public-but-personal fields (deputies' e-mails, photos).
+data/
+logs/
+*.part
+*.log
+
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------- docs
+docs/_build/
+docs/api/generated/
+
+# ---------------------------------------------------------------- LaTeX
+# (proposal / progress reports: commit the .tex and the final .pdf only)
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# ---------------------------------------------------------------- OS
+.DS_Store
+Thumbs.db
