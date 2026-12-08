@@ -117,6 +117,11 @@ def test_modularity_matches_networkx(graph_pair):
     g_nx = g.to_networkx()  # unit weights, like our copy
     for name, part in partitions_of(g):
         for gamma in (1.0, 0.5, 2.0):
+            if g.number_of_edges() == 0:
+                # 0 by definition, as in NetworkX >= 3.5. Older versions (the
+                # last ones for Python 3.10) divide by zero here instead.
+                assert modularity(g, part, resolution=gamma) == 0.0, name
+                continue
             expected = nx.community.modularity(g_nx, part, resolution=gamma)
             assert modularity(g, part, resolution=gamma) == pytest.approx(expected, abs=1e-12), name
 

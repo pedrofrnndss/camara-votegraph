@@ -162,7 +162,8 @@ def modularity(
     float
         In :math:`[-1/2, 1)` at the default resolution. Matches :func:`networkx.community.modularity`
         (whose default also uses the ``weight`` attribute), including 0 for a
-        graph without edges.
+        graph without edges (NetworkX 3.5 and later; older versions raise
+        ``ZeroDivisionError`` there).
 
     Raises
     ------
