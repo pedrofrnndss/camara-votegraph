@@ -1,7 +1,7 @@
 # Who Really Votes Together in Congress?
 ### A Graph Analysis of the Brazilian Chamber of Deputies
 
-CSCI 310 Final Project · Pedro Fernandes
+CSCI 310 Final Project
 
 [![tests](https://github.com/pedrofrnndss/camara-votegraph/actions/workflows/tests.yml/badge.svg)](https://github.com/pedrofrnndss/camara-votegraph/actions/workflows/tests.yml)
 [![docs](https://github.com/pedrofrnndss/camara-votegraph/actions/workflows/docs.yml/badge.svg)](https://github.com/pedrofrnndss/camara-votegraph/actions/workflows/docs.yml)
