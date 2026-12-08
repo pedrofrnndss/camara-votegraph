@@ -98,21 +98,66 @@ explains the change.
 As in the course template, this assumes [VS Code](https://code.visualstudio.com/download)
 and [uv](https://docs.astral.sh/uv/) are installed.
 
+Create and activate a virtual environment (on Windows, activate with
+`.venv\Scripts\activate` instead):
+
 ```bash
 uv venv .venv --python 3.12
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
-uv pip install -e ".[dev]"
-uv pip install -e ".[viz]"           # only for the dashboard
+source .venv/bin/activate
+```
+
+Install the package with the test and documentation tools, and the extras
+for the dashboard:
+
+```bash
+uv pip install -e ".[dev,viz]"
 ```
 
 ## Usage
 
+Run the commands one at a time.
+
+**1. Download the votes.** This saves about 200 MB to `data/` (not tracked
+by git) and takes from under a minute to a few minutes, depending on the connection:
+
 ```bash
-votegraph fetch --legislatura 57      # ~5 min the first time, cached afterwards
-votegraph report --threshold 0.85     # command-line report
-votegraph dashboard                   # interactive dashboard, http://127.0.0.1:8050
-pytest --doctest-modules src tests    # 613 tests, algorithms checked against references
-sphinx-build -b html docs docs/_build/html   # documentation
+votegraph fetch --legislatura 57 --end 2026-12-02
+```
+
+`--end 2026-12-02` keeps the roll calls up to the date used in the report,
+the slides and this README (1,145 roll calls), so you get the same numbers.
+Without it you also get the votes held since then, and the numbers change
+slightly (with four more roll calls, for example, the top bridge by
+betweenness is already a different deputy).
+
+**2. Print the analysis report** (graph, components, top deputies by
+degree, betweenness and PageRank, blocs vs. parties, threshold sweeps,
+polarization by year):
+
+```bash
+votegraph report --threshold 0.85
+```
+
+**3. Open the interactive dashboard.** It prints
+`Dashboard at http://127.0.0.1:8050`; open that address in a browser. The
+dashboard runs only on your computer; stop it with Ctrl+C.
+
+```bash
+votegraph dashboard
+```
+
+**4. Run the tests** (613 tests; the algorithms are checked against
+NetworkX and scikit-learn; no download needed):
+
+```bash
+pytest --doctest-modules src tests
+```
+
+**5. Build the documentation** (the same site as the link above), then open
+`docs/_build/html/index.html`:
+
+```bash
+sphinx-build -b html docs docs/_build/html
 ```
 
 Regenerating the report's figures and numbers, then the PDF (needs
