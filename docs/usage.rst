@@ -12,10 +12,23 @@ Installation
 Download the data
 -----------------
 
+The 57th Legislature (2023-2027), from the Chamber's yearly bulk CSV files.
+This saves about 200 MB and takes from under a minute to a few minutes:
+
 .. code-block:: bash
 
-   votegraph fetch --legislatura 57          # 2023-2027, bulk CSV dumps (~5 min)
-   votegraph fetch --legislatura 57 --source api --max-votacoes 100   # per-vote API
+   votegraph fetch --legislatura 57 --end 2026-12-02
+
+``--end 2026-12-02`` keeps the roll calls up to the date used in the reports
+and slides (1,145 roll calls), so the numbers match. Without it the download
+also includes later votes, and the numbers change slightly.
+
+The per-vote REST API is also available, for example for a quick test with
+100 roll calls (it is much slower for the whole legislature):
+
+.. code-block:: bash
+
+   votegraph fetch --legislatura 57 --source api --max-votacoes 100
 
 Everything downloaded is cached under ``data/cache`` so re-runs are instant.
 ``data/votes.csv`` (one row per individual vote) and ``data/votacoes.csv``
@@ -45,10 +58,13 @@ Options:
 Dashboard
 ---------
 
+Install the ``viz`` extra (Dash and Plotly), start the dashboard, then open
+http://127.0.0.1:8050 in a browser:
+
 .. code-block:: bash
 
-   pip install -e ".[viz]"        # Dash and Plotly
-   votegraph dashboard            # then open http://127.0.0.1:8050
+   pip install -e ".[viz]"
+   votegraph dashboard
 
 An interactive page with the same analysis as the report: the voting graph
 (one dot per deputy, coloured by party group, sized by degree, betweenness or
