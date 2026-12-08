@@ -11,4 +11,7 @@ API reference
    votegraph.graph
    votegraph.algorithms.components
    votegraph.algorithms.centrality
+   votegraph.algorithms.communities
+   votegraph.algorithms.comparison
+   votegraph.polarization
    votegraph.cli

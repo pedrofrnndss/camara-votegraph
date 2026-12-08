@@ -27,7 +27,7 @@ Command-line report
 .. code-block:: bash
 
    votegraph report --threshold 0.85
-   votegraph report --method cosine --threshold 0.7 --min-votes 100
+   votegraph report --method cosine --threshold 0.7 --min-votes 200
 
 Options:
 
@@ -37,8 +37,10 @@ Options:
     ``agreement`` (share of identical votes) or ``cosine``.
 ``--min-votes``
     Ignore deputies with fewer roll-call votes (short-term substitutes).
+    Default 100.
 ``--min-common``
     Pairs need at least this many shared roll calls to be compared.
+    Default 100; see :doc:`methodology` for why.
 
 Python API
 ----------
@@ -48,10 +50,29 @@ Python API
    from votegraph.data import load_votes, vote_matrix, deputy_table
    from votegraph.similarity import similarity_matrix
    from votegraph.graph import build_threshold_graph
-   from votegraph.algorithms import connected_components, degree_centrality
+   from votegraph.algorithms import (
+       adjusted_rand_index, betweenness_centrality, connected_components,
+       degree_centrality, label_propagation, membership, modularity, pagerank,
+   )
 
    votes = load_votes("data")
-   m = vote_matrix(votes, min_votes=50)
-   sim = similarity_matrix(m, "agreement", min_common=30)
+   m = vote_matrix(votes, min_votes=100)
+   sim = similarity_matrix(m, "agreement", min_common=100)
    g = build_threshold_graph(sim, m.index.tolist(), threshold=0.85)
    comps = connected_components(g)
+   bridges = betweenness_centrality(g)   # Brandes, O(VE)
+   pr = pagerank(g, alpha=0.85)          # power iteration
+
+   # Voting blocs vs. parties (question a)
+   communities = label_propagation(g, seed=0)
+   blocs = membership(communities)
+   party = deputy_table(votes)["partido"]
+   ids = m.index.tolist()
+   ari = adjusted_rand_index([party[d] for d in ids], [blocs[d] for d in ids])
+
+   # Polarization (question c): how sharply the blocs divide the graph
+   q = modularity(g, communities, weighted=False)
+
+   # ... and year by year, at equal edge density
+   from votegraph.polarization import polarization_by_year
+   table = polarization_by_year(votes)   # one row per (year, density)

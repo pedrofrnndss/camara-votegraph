@@ -41,29 +41,54 @@ The structure that emerges answers three questions:
 | BFS, connected components, degree centrality, written from scratch and tested against NetworkX | ✅ |
 | Command-line report | ✅ |
 | Progress Report 2 | ✅ |
-| Betweenness (Brandes), PageRank, Label Propagation, ARI/NMI, modularity | ⏳ next |
-| Dash dashboard | ⏳ |
+| Betweenness (Brandes) and PageRank (power iteration), written from scratch and tested against NetworkX | ✅ |
+| Label Propagation communities and ARI/NMI against parties, written from scratch and tested against NetworkX / scikit-learn | ✅ |
+| Modularity of blocs and parties (polarization), tested against NetworkX | ✅ |
+| Polarization year by year, at equal edge density | ✅ |
+| Dash dashboard | ⏳ next |
 
 ## First results
 
 Data: 1,145 plenary roll calls and 464,443 individual votes
-(March 2023 to December 2026), from 626 deputies with at least 50 votes.
+(March 2023 to December 2026), from 577 deputies with at least 100 votes;
+two deputies are compared only if they share at least 100 roll calls.
 
 - **Parties matter, but not equally.** Deputies of the same party agree 83% of
-  the time, against 67% across parties. Left-wing parties are almost perfectly
+  the time, against 66% across parties. Left-wing parties are almost perfectly
   cohesive (PT 0.97, PCdoB 0.97, PSOL 0.96). The large Centrão parties are not
-  (UNIÃO 0.74, PSDB 0.76, PP 0.78).
+  (UNIÃO 0.73, PSDB 0.76, PP 0.78).
 - **One dominant split.** The voting graph has two arms, the government side
   (PT, PSOL, PCdoB) and the opposition (PL), joined at a hinge where the Centrão
-  sits. Connected components alone don't show it: up to a threshold of 0.80 the
-  whole Chamber is a single component.
+  sits. Connected components alone don't show it: at a threshold of 0.80, 571
+  of the 577 deputies are still in one component.
+- **Blocs are coalitions, not parties.** Label propagation finds two blocs at
+  thresholds 0.65 to 0.80: the PL-led opposition and everyone else. At 0.90 it
+  finds four in 19 of 20 random seeds: PL, the Centrão, the PT-led left, and
+  PSOL on its own. The blocs barely depend on the seed (ARI between seeds
+  1.00 at 0.80, 0.97 at 0.90), yet they match party membership poorly (ARI
+  0.07 at 0.80, 0.25 at 0.90) because each bloc gathers several parties.
+- **Blocs divide the Chamber more than parties do.** The modularity of the
+  label-propagation blocs is 0.21 at threshold 0.80 and 0.56 at 0.90, about
+  twice that of the split into parties (0.11 and 0.29).
+- **Polarization peaked in 2025.** Comparing each year at the same edge
+  density, 2025 has the lowest agreement between PT and PL deputies (0.28,
+  against 0.41 in 2023, 0.39 in 2024 and 0.32 in 2026) and the sharpest
+  division into blocs (modularity 0.34 against 0.16 to 0.23 in the other
+  years at density 0.33). The split into parties barely changes (0.10 to
+  0.12), so what changed is how the blocs divide, not how parties do.
+- **Bridges.** By betweenness (Brandes), the deputy who most often links the
+  rest of the Chamber at threshold 0.85 is Cobalchini (MDB-SC).
 
 <p align="center">
   <img src="reports/progress-report-2/figures/party_heatmap.png" width="48%" alt="Mean agreement between parties">
   <img src="reports/progress-report-2/figures/spectral_map.png" width="48%" alt="Spectral map of the voting graph">
 </p>
 
-Details in [Progress Report 2](reports/progress-report-2/report.pdf).
+The figures and the details are in
+[Progress Report 2](reports/progress-report-2/report.pdf), which used looser
+filters (50 votes per deputy, 30 shared roll calls per pair); the
+[methodology page](https://pedrofrnndss.github.io/camara-votegraph/methodology.html)
+explains the change.
 
 ## Setup
 
@@ -81,7 +106,7 @@ uv pip install -e ".[dev]"
 ```bash
 votegraph fetch --legislatura 57      # ~5 min the first time, cached afterwards
 votegraph report --threshold 0.85     # command-line report
-pytest --doctest-modules src tests    # 194 tests, algorithms checked against NetworkX
+pytest --doctest-modules src tests    # 586 tests, algorithms checked against references
 sphinx-build -b html docs docs/_build/html   # documentation
 ```
 
@@ -103,9 +128,11 @@ src/votegraph/
   data.py           raw votes -> tidy CSVs -> deputy x roll-call matrix
   similarity.py     agreement-rate and cosine similarity (vectorised NumPy)
   graph.py          adjacency-map Graph + threshold-graph builder
-  algorithms/       BFS, connected components, degree centrality (more to come)
+  algorithms/       BFS, components; degree, betweenness (Brandes), PageRank;
+                    label propagation, modularity; ARI/NMI
+  polarization.py   the analysis year by year, at equal edge density
   cli.py            `votegraph fetch` / `votegraph report`
-tests/              pytest suite; NetworkX used only as ground truth
+tests/              pytest suite; NetworkX and scikit-learn used only as ground truth
 docs/               Sphinx (from templates/), deployed by .github/workflows/docs.yml
 reports/            progress reports (LaTeX + generated figures/numbers)
 ```
@@ -132,10 +159,11 @@ Claude Code. Commits it helped write carry a `Co-Authored-By: Claude` line.
 
 - **What AI did:** scaffolding (package layout, `pyproject.toml`, Sphinx config,
   GitHub Actions); first versions of the API client, the similarity functions,
-  the graph algorithms and the tests that compare each one with NetworkX; the
-  security review before the first commit; and drafts of Progress Report 2 and
+  the graph algorithms and the tests that compare each one with NetworkX or
+  scikit-learn; the
+  security review before the first commit; drafts of Progress Report 2 and
   its figure script.
 - **What I did:** chose the topic and research questions, wrote the proposal,
   directed each step, and reviewed the code, results and reports.
 - Every algorithm in `src/votegraph/algorithms/` is written from scratch.
-  NetworkX is imported **only** in `tests/`.
+  NetworkX and scikit-learn are imported **only** in `tests/`.
