@@ -7,7 +7,12 @@ ground truth; NetworkX itself is never imported by this package at runtime.
 | Date: 2026 December 03
 """
 
-from votegraph.algorithms.centrality import degree_centrality, top_k
+from votegraph.algorithms.centrality import (
+    betweenness_centrality,
+    degree_centrality,
+    pagerank,
+    top_k,
+)
 from votegraph.algorithms.components import (
     bfs,
     bfs_distances,
@@ -23,5 +28,7 @@ __all__ = [
     "is_connected",
     "largest_component",
     "degree_centrality",
+    "betweenness_centrality",
+    "pagerank",
     "top_k",
 ]

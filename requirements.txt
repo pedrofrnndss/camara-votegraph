@@ -3,6 +3,7 @@ requests>=2.31
 numpy>=1.26
 pandas>=2.1
 networkx>=3.2
+scipy>=1.11       # only for networkx.pagerank in the tests
 pytest>=8
 sphinx>=7
 furo>=2024.1.29
