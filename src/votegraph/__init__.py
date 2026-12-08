@@ -13,6 +13,7 @@ the same way often enough. The package is organised as a small pipeline:
 4. :mod:`votegraph.graph` builds a thresholded, undirected graph.
 5. :mod:`votegraph.algorithms` analyses it with algorithms implemented from
    scratch (NetworkX is used only to validate them in the test suite).
+6. :mod:`votegraph.polarization` repeats the analysis year by year.
 
 | Author: Pedro Fernandes
 | Date: 2026 December 03
