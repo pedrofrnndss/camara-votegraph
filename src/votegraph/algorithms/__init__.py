@@ -1,7 +1,8 @@
 """Graph algorithms implemented from scratch.
 
-Every function here has a NetworkX counterpart that the test suite uses as
-ground truth; NetworkX itself is never imported by this package at runtime.
+Every algorithm here has a reference counterpart (NetworkX for graph
+algorithms, scikit-learn for ARI/NMI) that the test suite uses as ground
+truth; neither library is imported by this package at runtime.
 
 | Author: Pedro Fernandes
 | Date: 2026 December 03
@@ -12,6 +13,12 @@ from votegraph.algorithms.centrality import (
     degree_centrality,
     pagerank,
     top_k,
+)
+from votegraph.algorithms.communities import label_propagation, membership, modularity
+from votegraph.algorithms.comparison import (
+    adjusted_rand_index,
+    contingency_table,
+    normalized_mutual_info,
 )
 from votegraph.algorithms.components import (
     bfs,
@@ -31,4 +38,10 @@ __all__ = [
     "betweenness_centrality",
     "pagerank",
     "top_k",
+    "label_propagation",
+    "membership",
+    "modularity",
+    "adjusted_rand_index",
+    "normalized_mutual_info",
+    "contingency_table",
 ]
