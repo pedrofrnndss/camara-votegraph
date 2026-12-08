@@ -21,8 +21,9 @@ dependencies = [
 # algorithms (SciPy because networkx.pagerank needs it), scikit-learn for ARI/NMI.
 test = ["pytest>=8", "networkx>=3.2", "scipy>=1.11", "scikit-learn>=1.4"]
 docs = ["sphinx>=7", "furo>=2024.1.29"]
-# Added in later milestones (dashboard / visualization).
-viz = ["plotly>=5.18", "dash>=2.15", "pyvis>=0.3", "matplotlib>=3.8", "scikit-learn>=1.4"]
+# Dash and Plotly for `votegraph dashboard` (tested with Dash 4.5, Plotly 7.2);
+# matplotlib for the report figures.
+viz = ["plotly>=6", "dash>=4", "matplotlib>=3.8"]
 dev = ["votegraph[test,docs]"]
 
 [project.scripts]
@@ -34,3 +35,8 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = [
+    # Dash 4 still ships DataTable but plans to drop it in a future major
+    # version (replacement: dash-ag-grid). Revisit before upgrading to Dash 5.
+    'ignore:\s*The dash_table.DataTable will be removed:DeprecationWarning',
+]

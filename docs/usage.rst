@@ -42,6 +42,26 @@ Options:
     Pairs need at least this many shared roll calls to be compared.
     Default 100; see :doc:`methodology` for why.
 
+Dashboard
+---------
+
+.. code-block:: bash
+
+   pip install -e ".[viz]"        # Dash and Plotly
+   votegraph dashboard            # then open http://127.0.0.1:8050
+
+An interactive page with the same analysis as the report: the voting graph
+(one dot per deputy, coloured by party group, sized by degree, betweenness or
+PageRank), a sortable table of every deputy, the party-by-bloc heatmap,
+party cohesion, and polarization year by year. A slider changes the
+similarity threshold; a dropdown highlights one party. Every chart has a
+table view and a dark theme. Starting it takes a few seconds (the year-by-year
+analysis runs once); the first visit to each threshold takes one or two more.
+
+The server listens only on this computer (``--host 127.0.0.1``, the default)
+and runs without Dash's debug mode. ``--port`` changes the port; ``--data``
+the folder with ``votes.csv``.
+
 Python API
 ----------
 

@@ -45,7 +45,7 @@ The structure that emerges answers three questions:
 | Label Propagation communities and ARI/NMI against parties, written from scratch and tested against NetworkX / scikit-learn | ✅ |
 | Modularity of blocs and parties (polarization), tested against NetworkX | ✅ |
 | Polarization year by year, at equal edge density | ✅ |
-| Dash dashboard | ⏳ next |
+| Dash dashboard: map of the voting graph, deputy table, blocs vs. parties, polarization by year | ✅ |
 
 ## First results
 
@@ -99,6 +99,7 @@ and [uv](https://docs.astral.sh/uv/) are installed.
 uv venv .venv --python 3.12
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 uv pip install -e ".[dev]"
+uv pip install -e ".[viz]"           # only for the dashboard
 ```
 
 ## Usage
@@ -106,7 +107,8 @@ uv pip install -e ".[dev]"
 ```bash
 votegraph fetch --legislatura 57      # ~5 min the first time, cached afterwards
 votegraph report --threshold 0.85     # command-line report
-pytest --doctest-modules src tests    # 586 tests, algorithms checked against references
+votegraph dashboard                   # interactive dashboard, http://127.0.0.1:8050
+pytest --doctest-modules src tests    # 613 tests, algorithms checked against references
 sphinx-build -b html docs docs/_build/html   # documentation
 ```
 
@@ -131,7 +133,9 @@ src/votegraph/
   algorithms/       BFS, components; degree, betweenness (Brandes), PageRank;
                     label propagation, modularity; ARI/NMI
   polarization.py   the analysis year by year, at equal edge density
-  cli.py            `votegraph fetch` / `votegraph report`
+  layout.py         deputy positions for drawing (classical MDS of agreement)
+  dashboard.py      Dash app behind `votegraph dashboard`
+  cli.py            `votegraph fetch` / `report` / `dashboard`
 tests/              pytest suite; NetworkX and scikit-learn used only as ground truth
 docs/               Sphinx (from templates/), deployed by .github/workflows/docs.yml
 reports/            progress reports (LaTeX + generated figures/numbers)
@@ -162,7 +166,7 @@ Claude Code. Commits it helped write carry a `Co-Authored-By: Claude` line.
   the graph algorithms and the tests that compare each one with NetworkX or
   scikit-learn; the
   security review before the first commit; drafts of Progress Report 2 and
-  its figure script.
+  its figure script, and of the dashboard.
 - **What I did:** chose the topic and research questions, wrote the proposal,
   directed each step, and reviewed the code, results and reports.
 - Every algorithm in `src/votegraph/algorithms/` is written from scratch.

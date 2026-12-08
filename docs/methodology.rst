@@ -122,3 +122,20 @@ to a vote, not only how deputies behaved.
    calls. The
    command-line report still prints each deputy's vote count next to these
    rankings.
+
+Drawing the graph
+-----------------
+
+The dashboard places each deputy with classical multidimensional scaling
+(:func:`~votegraph.layout.classical_mds`) of the dissimilarity
+:math:`1 - \text{agreement}`: deputies who vote alike are drawn close
+together, and the positions do not depend on the threshold, so moving the
+slider only adds or removes edges. The first axis alone holds 43% of the
+variance; it runs from the PT and its allies to the PL, with the Centrão in
+between, lower down. Positions are only for drawing: no measure uses them.
+
+Progress Report 2 drew a spectral map of the graph at threshold 0.85
+(eigenvectors of the normalized Laplacian). With the stricter filters, that
+map puts most deputies of each camp at almost the same point, so it was
+replaced here; force-directed layouts tried first gave dense, unreadable
+clusters.

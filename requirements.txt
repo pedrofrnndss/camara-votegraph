@@ -9,3 +9,5 @@ pytest>=8
 sphinx>=7
 furo>=2024.1.29
 matplotlib>=3.8   # report figures
+dash>=4           # dashboard
+plotly>=6         # dashboard

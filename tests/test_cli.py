@@ -33,6 +33,7 @@ def test_main_report_reads_votes_csv(tmp_path, capsys, synthetic_votes):
     assert "TOP 3 BY BETWEENNESS" in out
 
 
-def test_main_without_data_exits_with_hint(tmp_path):
+@pytest.mark.parametrize("command", ["report", "dashboard"])
+def test_main_without_data_exits_with_hint(tmp_path, command):
     with pytest.raises(SystemExit):
-        main(["report", "--data", str(tmp_path)])
+        main([command, "--data", str(tmp_path)])

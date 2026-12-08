@@ -10,6 +10,9 @@ Usage
     # 2. analyse
     votegraph report --threshold 0.85
 
+    # 3. explore in the browser (needs: pip install -e ".[viz]")
+    votegraph dashboard
+
 Run ``votegraph <command> --help`` for all options.
 
 | Author: Pedro Fernandes
@@ -324,8 +327,14 @@ def main(argv: list[str] | None = None) -> int:
                    help="shared roll calls a pair needs to be compared (default %(default)s)")
     r.add_argument("--top", type=int, default=10)
 
+    d = sub.add_parser("dashboard", help="interactive dashboard in the browser (viz extra)")
+    d.add_argument("--data", type=Path, default=Path("data"))
+    d.add_argument("--host", default="127.0.0.1",
+                   help="address to listen on (default: this computer only)")
+    d.add_argument("--port", type=int, default=8050)
+
     args = p.parse_args(argv)
-    if args.cmd == "report" and not (args.data / "votes.csv").exists():
+    if args.cmd in ("report", "dashboard") and not (args.data / "votes.csv").exists():
         p.error(f"{args.data}/votes.csv not found; run `votegraph fetch` first")
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING,
                         format="%(levelname)s %(name)s: %(message)s")
@@ -345,6 +354,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     votes = load_votes(args.data)
+    if args.cmd == "dashboard":
+        from votegraph.dashboard import run  # imported here: needs the viz extra
+
+        run(votes, host=args.host, port=args.port)
+        return 0
     try:
         print(build_report(votes, args.threshold, args.method, args.min_votes,
                            args.min_common, args.top))
