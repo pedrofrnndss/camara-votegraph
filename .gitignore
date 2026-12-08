@@ -274,6 +274,9 @@ docs/api/generated/
 *.synctex.gz
 *.bbl
 *.blg
+*.nav
+*.snm
+*.vrb
 
 # ---------------------------------------------------------------- OS
 .DS_Store

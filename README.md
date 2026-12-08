@@ -7,6 +7,8 @@ CSCI 310 Final Project · Pedro Fernandes
 [![docs](https://github.com/pedrofrnndss/camara-votegraph/actions/workflows/docs.yml/badge.svg)](https://github.com/pedrofrnndss/camara-votegraph/actions/workflows/docs.yml)
 
 - **Documentation:** https://pedrofrnndss.github.io/camara-votegraph/
+- **Final presentation:** [slides (PDF)](reports/final-presentation/slides.pdf),
+  [speaker notes](reports/final-presentation/speaker-notes.md)
 - **Latest report:** [Progress Report 2 (PDF)](reports/progress-report-2/report.pdf)
 
 ---
@@ -46,6 +48,7 @@ The structure that emerges answers three questions:
 | Modularity of blocs and parties (polarization), tested against NetworkX | ✅ |
 | Polarization year by year, at equal edge density | ✅ |
 | Dash dashboard: map of the voting graph, deputy table, blocs vs. parties, polarization by year | ✅ |
+| Final presentation (Beamer slides + speaker notes) | ✅ |
 
 ## First results
 
@@ -121,6 +124,15 @@ python reports/progress-report-2/make_figures.py
 cd reports/progress-report-2 && tectonic report.tex
 ```
 
+The final presentation works the same way (`--dashboard` also retakes the
+dashboard screenshot, with `votegraph dashboard` running and Google Chrome
+installed; the slides use the macOS font Avenir Next):
+
+```bash
+python reports/final-presentation/make_figures.py --dashboard
+cd reports/final-presentation && tectonic slides.tex
+```
+
 ## Project layout
 
 ```
@@ -138,7 +150,7 @@ src/votegraph/
   cli.py            `votegraph fetch` / `report` / `dashboard`
 tests/              pytest suite; NetworkX and scikit-learn used only as ground truth
 docs/               Sphinx (from templates/), deployed by .github/workflows/docs.yml
-reports/            progress reports (LaTeX + generated figures/numbers)
+reports/            progress reports and final slides (LaTeX + generated figures/numbers)
 ```
 
 ## Data
@@ -165,8 +177,8 @@ Claude Code. Commits it helped write carry a `Co-Authored-By: Claude` line.
   GitHub Actions); first versions of the API client, the similarity functions,
   the graph algorithms and the tests that compare each one with NetworkX or
   scikit-learn; the
-  security review before the first commit; drafts of Progress Report 2 and
-  its figure script, and of the dashboard.
+  security review before the first commit; drafts of Progress Report 2, the
+  dashboard, the final slides and speaker notes, and their figure scripts.
 - **What I did:** chose the topic and research questions, wrote the proposal,
   directed each step, and reviewed the code, results and reports.
 - Every algorithm in `src/votegraph/algorithms/` is written from scratch.
