@@ -28,8 +28,7 @@ abstention is zero. For every pair of deputies I compute agreement, the share of
 the roll calls they both attended where they voted the same way. Each deputy is a
 node, and two deputies get an edge when they agree at least 85% of the time,
 which gives about 35 thousand edges. On that graph I run components,
-betweenness, PageRank, label propagation and modularity. I wrote every one of
-these myself; NetworkX and scikit-learn appear only in the test suite, to check
+betweenness, PageRank, label propagation and modularity. NetworkX and scikit-learn appear only in the test suite, to check
 my results. And I never trust a single threshold: I sweep it.
 
 **4. The map** (~35 s)
